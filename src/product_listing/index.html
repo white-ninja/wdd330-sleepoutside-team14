@@ -1,20 +1,37 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sleep Outside | Products</title>
-    <link rel="stylesheet" href="/css/style.css" />
-    <script src="../js/product-listing.js" type="module"></script>
-  </head>
-  <body>
-    <header class="divider" id="main-header"></header>
-    <main class="divider">
-      <section class="products">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Outside | Products</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="../js/product-listing.js" type="module"></script>
+</head>
+
+<body>
+  <header class="divider" id="main-header"></header>
+  <main class="divider">
+    <section class="products">
+      <div class="product-list-header">
         <h2 id="product-list-title">Top Products</h2>
-        <ul class="product-list" aria-live="polite"></ul>
-      </section>
-    </main>
-    <footer id="main-footer"></footer>
-  </body>
+
+        <div class="product-sort">
+          <label for="sort-products">Sort by:</label>
+          <select id="sort-products">
+            <option value="default">Default</option>
+            <option value="name-asc">Name: A-Z</option>
+            <option value="name-desc">Name: Z-A</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <ul class="product-list" aria-live="polite"></ul>
+    </section>
+  </main>
+  <footer id="main-footer"></footer>
+</body>
+
 </html>
