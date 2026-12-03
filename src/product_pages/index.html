@@ -1,41 +1,45 @@
 <!doctype html>
 
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
 
-    <title>Sleep Outside | Product Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/style.css" />
+  <title>Sleep Outside | Product Details</title>
 
-    <script src="../js/product.js" type="module"></script>
-  </head>
+  <link rel="stylesheet" href="/css/style.css" />
 
-  <body>
-    <header class="divider" id="main-header"></header>
+  <script src="../js/product.js" type="module"></script>
+</head>
 
-    <main class="divider">
-      <section class="product-detail">
-        <h3 id="productBrand"></h3>
+<body>
+  <header class="divider" id="main-header"></header>
 
-        <h2 id="productName" class="divider"></h2>
+  <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb" hidden></nav>
 
-        <img id="productImage" class="divider" alt="" />
+  <main class="divider">
+    <section class="product-detail">
+      <h3 id="productBrand"></h3>
 
-        <p id="productFinalPrice" class="product-card__price"></p>
+      <h2 id="productName" class="divider"></h2>
 
-        <p id="productColorName" class="product__color"></p>
+      <img id="productImage" class="divider" alt="" />
 
-        <p id="productDescriptionHtmlSimple" class="product__description"></p>
+      <p id="productFinalPrice" class="product-card__price"></p>
 
-        <div class="product-detail__add">
-          <button id="addToCart" disabled>Add to Cart</button>
-        </div>
-      </section>
-    </main>
+      <p id="productColorName" class="product__color"></p>
 
-    <footer id="main-footer"></footer>
-  </body>
+      <p id="productDescriptionHtmlSimple" class="product__description"></p>
+
+      <div class="product-detail__add">
+        <button id="addToCart" disabled>Add to Cart</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="main-footer"></footer>
+</body>
+
 </html>

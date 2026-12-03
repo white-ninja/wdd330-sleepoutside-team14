@@ -1,13 +1,14 @@
+import renderBreadcrumb from './Breadcrumb.mjs';
 import { getImageUrl, renderListWithTemplate } from './utils.mjs';
 
-function productCardTemplate(product) {
+function productCardTemplate(product, category) {
   const imageUrl = product.Images?.PrimaryMedium;
   const fallbackImageUrl = getImageUrl(
     '/images/noun_Tent_2517.svg',
     import.meta.env.BASE_URL,
   );
   return `<li class="product-card">
-    <a href="../product_pages/index.html?product=${encodeURIComponent(product.Id)}">
+ <a href="../product_pages/index.html?product=${encodeURIComponent(product.Id)}&amp;category=${encodeURIComponent(category)}">
       <img src="${imageUrl || fallbackImageUrl}" alt="${product.Name}" />
       <h3 class="card__brand">${product.Brand.Name}</h3>
       <h2 class="card__name">${product.NameWithoutBrand}</h2>
@@ -27,6 +28,7 @@ export default class ProductList {
     try {
       const products = await this.dataSource.getData(this.category);
       this.renderList(products);
+      renderBreadcrumb(this.category, products.length);
     } catch (error) {
       console.error('Unable to load products:', error);
       this.listElement.innerHTML =
@@ -36,7 +38,7 @@ export default class ProductList {
 
   renderList(list) {
     renderListWithTemplate(
-      productCardTemplate,
+      (product) => productCardTemplate(product, this.category),
       this.listElement,
       list,
       'afterbegin',

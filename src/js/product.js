@@ -1,4 +1,5 @@
 
+import renderBreadcrumb from './Breadcrumb.mjs';
 import { getParam, loadHeaderFooter } from './utils.mjs';
 import ExternalServices from './ExternalServices.mjs';
 import ProductDetails from './ProductDetails.mjs';
@@ -13,4 +14,11 @@ const product = new ProductDetails(productId, dataSource);
 
 loadHeaderFooter(import.meta.env.BASE_URL);
 
-product.init();
+product.init().then(() => {
+  if (product.product) {
+    const category =
+      product.product.Category || getParam('category');
+
+    renderBreadcrumb(category);
+  }
+});

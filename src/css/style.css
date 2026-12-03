@@ -90,7 +90,7 @@ p {
   margin-top: -1.3em;
 }
 
-.logo--square > div {
+.logo--square>div {
   margin-top: -1.7em;
 }
 
@@ -438,6 +438,7 @@ footer {
     padding: 10px;
   }
 }
+
 .cart-footer {
   margin-top: 2rem;
   text-align: center;
@@ -491,6 +492,7 @@ footer {
 .order-summary h2 {
   margin-top: 1rem;
 }
+
 .alert-message {
   background-color: #ffe5e5;
   border: 1px solid #cc0000;
@@ -507,4 +509,38 @@ footer {
   border: none;
   cursor: pointer;
   font-weight: bold;
+}
+
+/* Breadcrumb navigation */
+.breadcrumb {
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: #555;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+}
+
+.breadcrumb[hidden] {
+  display: none;
+}
+
+.breadcrumb a {
+  color: #333;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  margin-left: 4px;
+}
+
+@media screen and (max-width: 600px) {
+  .breadcrumb {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
 }

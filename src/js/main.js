@@ -5,12 +5,14 @@ import ProductList from './ProductList.mjs';
 
 loadHeaderFooter(import.meta.env.BASE_URL);
 
-const dataSource = new ExternalServices(
-  import.meta.env.VITE_SERVER_URL,
-);
-
 const element = document.querySelector('.product-list');
 
-const listing = new ProductList('tents', dataSource, element);
+if (element) {
+  const dataSource = new ExternalServices(
+    import.meta.env.VITE_SERVER_URL,
+  );
 
-listing.init();
+  const listing = new ProductList('tents', dataSource, element);
+
+  listing.init();
+}
